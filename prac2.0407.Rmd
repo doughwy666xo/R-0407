@@ -1,0 +1,65 @@
+---
+title: "prac2.0407"
+output: pdf_document
+date: "2026-04-07"
+---
+
+```{r}
+install.packages("ggplot2")
+library(ggplot2)
+
+install.packages("palmerpenguins")
+library(palmerpenguins)
+data(penguins)
+```
+
+
+```{r}
+ggplot(penguins, aes(species, body_mass_g))+
+         geom_violin()
+```
+
+```{r}
+install.packages("showtext")
+library(showtext)
+showtext_auto()
+
+
+pt1<-ggplot(penguins, aes(species, body_mass_g,
+                     fill = species))+
+         geom_violin() +
+  labs(x = "企鵝品種",
+       y = "企鵝體重（公克）",
+       title = "企鵝體重的小提琴圖")+
+  theme(legend.position = "none") +
+  geom_boxplot(width = 0.5)
+
+```
+
+```{r}
+ggplot(penguins, aes(body_mass_g))+
+  geom_histogram(colour ="blue",
+                 fill = "black")+
+  labs(x="企鵝體重（公克）",
+       title = "企鵝體重的直方圖")+
+  facet_wrap(~species)
+```
+
+```{r}
+?facet_wrap()
+pt2<-ggplot(penguins, aes(body_mass_g))+
+  geom_histogram(colour ="blue",
+                 fill = "black")+
+  labs(x="企鵝體重（公克）",
+       title = "企鵝體重的直方圖")+
+  facet_wrap(~species, nrow=3)
+```
+
+```{r}
+install.packages("patchwork")
+library(patchwork)
+pt1+pt2
+ggsave("pracpatchwork.png")
+
+```
+
